@@ -22,3 +22,8 @@ Thumbs.db
 
 # Vercel
 .vercel/
+
+# Third-party course material: never commit
+backend/pdfs/
+*.pdf
+backend/chroma_db/

@@ -1,6 +1,8 @@
-# ZBot — IBM Z Xplore AI Assistant
+# ZBot — personal IBM Z study assistant
 
-A RAG-based chatbot that answers questions about **IBM Z Xplore** learning badges, tracks your progress through 17 badges across 4 tiers, and suggests what to study next.
+> **Unofficial personal project.** ZBot is a student's own revision tool. It is not affiliated with, endorsed by or sponsored by IBM. IBM, IBM Z and IBM Z Xplore are trademarks of IBM Corp. This repository contains no IBM course material: the learning material that ZBot indexes is kept privately and is not redistributed.
+
+A RAG-based chatbot I built to revise IBM Z topics while studying. It answers my questions from my private study material, tracks my progress through 17 badges across 4 tiers, and suggests what to study next.
 
 ## Live Demo
 
@@ -17,7 +19,7 @@ A RAG-based chatbot that answers questions about **IBM Z Xplore** learning badge
 
 ## Features
 
-- **AI-powered Q&A** — Ask anything about IBM Z Xplore badge content. Answers are grounded in the official badge PDFs via RAG (Retrieval-Augmented Generation).
+- **AI-powered Q&A** — Ask questions about the IBM Z topics I am studying. Answers are grounded in a private study knowledge base via RAG (Retrieval-Augmented Generation).
 - **Badge progress tracker** — Mark each of the 17 badges as Not Started / In Progress / Completed directly in the sidebar.
 - **Smart badge filter** — Focus the chatbot on a specific badge for targeted answers.
 - **Next-badge suggestions** — The system recommends which badge to tackle next based on your current progress.
@@ -68,7 +70,7 @@ Browser (Next.js)
 | `backend/rag.py` | Full RAG pipeline — retrieve, format context, query |
 | `backend/llm.py` | LLM abstraction — Gemini + Groq with mutual failover |
 | `backend/badge_config.py` | 17-badge catalog, unlock rules, next-badge suggestions |
-| `backend/ingest.py` | One-time PDF → ChromaDB ingestion script |
+| `backend/ingest.py` | One-time ingestion script (reads private study material from `backend/pdfs/`, which is not included in this repo) |
 | `frontend/components/BadgeSidebar.tsx` | Badge list UI with progress controls |
 | `frontend/components/ChatPanel.tsx` | Chat interface |
 | `frontend/lib/api.ts` | API client for all backend calls |

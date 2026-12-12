@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-IBM Z Xplore AI Assistant — a RAG-based chatbot that answers questions about IBM Z Xplore learning badges using 17 badge PDFs as a knowledge base. Backend is complete; frontend (Next.js) is not yet built.
+Personal IBM Z study assistant (unofficial, not affiliated with IBM) — a RAG-based chatbot over private study material kept outside the repo. Backend is complete; frontend (Next.js) is not yet built.
 
 ## Commands
 
