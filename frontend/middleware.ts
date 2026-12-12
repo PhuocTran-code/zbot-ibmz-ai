@@ -1,14 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createHash } from 'crypto'
 
 const PUBLIC_PATHS = ['/login', '/api/login']
 
-function expectedToken(): string {
+async function expectedToken(): Promise<string> {
   const pwd = process.env.SITE_PASSWORD ?? ''
-  return createHash('sha256').update(pwd).digest('hex')
+  const encoded = new TextEncoder().encode(pwd)
+  const hashBuffer = await crypto.subtle.digest('SHA-256', encoded)
+  return Array.from(new Uint8Array(hashBuffer))
+    .map(b => b.toString(16).padStart(2, '0'))
+    .join('')
 }
 
-export function middleware(req: NextRequest) {
+export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl
 
   if (PUBLIC_PATHS.some(p => pathname.startsWith(p))) {
@@ -16,7 +19,7 @@ export function middleware(req: NextRequest) {
   }
 
   const token = req.cookies.get('zbot_auth')?.value
-  if (token && token === expectedToken()) {
+  if (token && token === await expectedToken()) {
     return NextResponse.next()
   }
 
